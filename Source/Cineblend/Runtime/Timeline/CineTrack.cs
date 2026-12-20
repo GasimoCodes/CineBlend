@@ -13,6 +13,9 @@ using FlaxEditor.Windows;
 using FlaxEngine;
 using FlaxEngine.GUI;
 using FlaxEditor.GUI.Timeline.Tracks;
+#if FLAX_1_13_OR_NEWER
+using FlaxEditor.Modules;
+#endif
 
 namespace Gasimo.CineBlend.Timeline;
 
@@ -58,8 +61,12 @@ public class CineTrack : ActorTrack
     {
         MinMediaCount = 1;
         base.Height = CameraCutThumbnailRenderer.Height + 8;
+#if FLAX_1_13_OR_NEWER
+        IconsModule icons = Editor.Instance.Icons;
+#else
         EditorIcons icons = Editor.Instance.Icons;
-        
+#endif
+
         /*
         _pilotCamera = new Image
         {
